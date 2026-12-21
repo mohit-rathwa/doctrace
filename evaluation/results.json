@@ -1,0 +1,443 @@
+{
+  "executed_at": "2026-12-20T07:38:35.375144+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "pricing_note": "Cost figures are approximate estimates based on configured token pricing.",
+  "summary": {
+    "direct_pdf": {
+      "total_questions": 3,
+      "answer_accuracy": 1.0,
+      "evidence_accuracy": 1.0,
+      "retrieval_recall": 1.0,
+      "abstention_precision": null,
+      "hallucination_rate": 0.0,
+      "numerical_accuracy": null,
+      "p50_latency_ms": 4237.6,
+      "p95_latency_ms": 12467.71,
+      "avg_query_cost_usd": 0.001208,
+      "ingestion_time_ms_total": 0.0,
+      "ingestion_cost_usd_total": 0.0,
+      "amortized_cost_per_query_10q": 0.001208,
+      "by_category": {
+        "text_and_layout": {
+          "total": 3,
+          "passed": 3,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "text_rag": {
+      "total_questions": 3,
+      "answer_accuracy": 1.0,
+      "evidence_accuracy": 1.0,
+      "retrieval_recall": 1.0,
+      "abstention_precision": null,
+      "hallucination_rate": 0.0,
+      "numerical_accuracy": null,
+      "p50_latency_ms": 2930.77,
+      "p95_latency_ms": 4709.05,
+      "avg_query_cost_usd": 0.000606,
+      "ingestion_time_ms_total": 47.55,
+      "ingestion_cost_usd_total": 0.0,
+      "amortized_cost_per_query_10q": 0.000606,
+      "by_category": {
+        "text_and_layout": {
+          "total": 3,
+          "passed": 3,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "doctrace": {
+      "total_questions": 3,
+      "answer_accuracy": 1.0,
+      "evidence_accuracy": 1.0,
+      "retrieval_recall": 1.0,
+      "abstention_precision": null,
+      "hallucination_rate": 0.0,
+      "numerical_accuracy": null,
+      "p50_latency_ms": 3791.31,
+      "p95_latency_ms": 7568.6,
+      "avg_query_cost_usd": 0.003795,
+      "ingestion_time_ms_total": 36844.2,
+      "ingestion_cost_usd_total": 0.002981,
+      "amortized_cost_per_query_10q": 0.003944,
+      "by_category": {
+        "text_and_layout": {
+          "total": 3,
+          "passed": 3,
+          "accuracy": 1.0
+        }
+      }
+    }
+  },
+  "details": {
+    "direct_pdf": [
+      {
+        "id": "T01",
+        "document": "financial_report.pdf",
+        "category": "text_and_layout",
+        "question": "When did the Pune R&D hub open, how many engineers worked there, and what was the cloud contract retention rate?",
+        "expected_answer": "September 2024, 68 engineers, and 94.2% cloud contract retention rate.",
+        "expected_pages": [
+          2
+        ],
+        "expected_status": "sufficient",
+        "result": {
+          "system": "direct_pdf",
+          "answer": "The Pune R&D hub opened in September 2024 with 68 engineers, and the annual cloud contract retention across enterprise clients stood at 94.2%.",
+          "evidence_status": "sufficient",
+          "source_pages": [
+            2
+          ],
+          "pages_retrieved": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "evidence_quote": "In September 2024, Aurelia commissioned its new Pune R&D hub with 68 engineers focused on distributed storage and real-time analytics. Annual cloud contract retention across enterprise clients stood at 94.2%, up 2.1 percentage points year-over-year.",
+          "reason": "",
+          "latency_ms": 3122.18,
+          "input_tokens": 3291,
+          "output_tokens": 136,
+          "estimated_cost_usd": 0.0013273,
+          "error": null
+        },
+        "score": {
+          "passed": true,
+          "exact_status": true,
+          "evidence_correct": true,
+          "retrieval_recall": 1.0,
+          "hallucinated": false,
+          "is_abstention_case": false
+        }
+      },
+      {
+        "id": "T02",
+        "document": "financial_report.pdf",
+        "category": "text_and_layout",
+        "question": "What is the internal readiness deadline for the EU data residency mandate and which EEA storage zone was selected?",
+        "expected_answer": "June 2026, with Frankfurt selected as the primary EEA storage zone.",
+        "expected_pages": [
+          2
+        ],
+        "expected_status": "sufficient",
+        "result": {
+          "system": "direct_pdf",
+          "answer": "The internal readiness deadline for the EU data residency mandate is June 2026, and Frankfurt was selected as the primary EEA storage zone.",
+          "evidence_status": "sufficient",
+          "source_pages": [
+            2
+          ],
+          "pages_retrieved": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "evidence_quote": "The EU data residency mandate carries an internal readiness deadline of June 2026. Legal and infrastructure teams completed initial architecture reviews in January 2025 and selected Frankfurt as the primary EEA storage zone.",
+          "reason": "",
+          "latency_ms": 12467.71,
+          "input_tokens": 3286,
+          "output_tokens": 109,
+          "estimated_cost_usd": 0.0012583,
+          "error": null
+        },
+        "score": {
+          "passed": true,
+          "exact_status": true,
+          "evidence_correct": true,
+          "retrieval_recall": 1.0,
+          "hallucinated": false,
+          "is_abstention_case": false
+        }
+      },
+      {
+        "id": "T03",
+        "document": "research_paper.pdf",
+        "category": "text_and_layout",
+        "question": "On which hardware platform were edge measurements executed, and what was the unquantized dense baseline p99 latency at 250 QPS?",
+        "expected_answer": "NVIDIA Jetson Orin Nano (8 GB unified memory); p99 latency was 412 ms.",
+        "expected_pages": [
+          1
+        ],
+        "expected_status": "sufficient",
+        "result": {
+          "system": "direct_pdf",
+          "answer": "All edge measurements were executed on an NVIDIA Jetson Orin Nano (8 GB unified memory), and the unquantized dense baseline exhibited a p99 latency of 412 ms at 250 queries per second.",
+          "evidence_status": "sufficient",
+          "source_pages": [
+            1
+          ],
+          "pages_retrieved": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "evidence_quote": "All edge measurements were executed on an NVIDIA Jetson Orin Nano (8 GB unified memory) running FP16 inference kernels. Before optimization, the unquantized dense baseline exhibited a p99 latency of 412 ms at 250 queries per second, failing real-time operator guidelines.",
+          "reason": "",
+          "latency_ms": 4237.6,
+          "input_tokens": 2232,
+          "output_tokens": 147,
+          "estimated_cost_usd": 0.0010371,
+          "error": null
+        },
+        "score": {
+          "passed": true,
+          "exact_status": true,
+          "evidence_correct": true,
+          "retrieval_recall": 1.0,
+          "hallucinated": false,
+          "is_abstention_case": false
+        }
+      }
+    ],
+    "text_rag": [
+      {
+        "id": "T01",
+        "document": "financial_report.pdf",
+        "category": "text_and_layout",
+        "question": "When did the Pune R&D hub open, how many engineers worked there, and what was the cloud contract retention rate?",
+        "expected_answer": "September 2024, 68 engineers, and 94.2% cloud contract retention rate.",
+        "expected_pages": [
+          2
+        ],
+        "expected_status": "sufficient",
+        "result": {
+          "system": "text_rag",
+          "answer": "The Pune R&D hub opened in September 2024 with 68 engineers, and the annual cloud contract retention rate across enterprise clients stood at 94.2%.",
+          "evidence_status": "sufficient",
+          "source_pages": [
+            2
+          ],
+          "pages_retrieved": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "evidence_quote": "In September 2024, Aurelia commissioned its new Pune R&D hub with 68 engineers focused on distributed storage and real-time analytics. Annual cloud contract retention across enterprise clients stood at 94.2%, up 2.1 percentage points year-over-year.",
+          "reason": "",
+          "latency_ms": 2930.77,
+          "input_tokens": 1043,
+          "output_tokens": 137,
+          "estimated_cost_usd": 0.0006554,
+          "error": null
+        },
+        "score": {
+          "passed": true,
+          "exact_status": true,
+          "evidence_correct": true,
+          "retrieval_recall": 1.0,
+          "hallucinated": false,
+          "is_abstention_case": false
+        }
+      },
+      {
+        "id": "T02",
+        "document": "financial_report.pdf",
+        "category": "text_and_layout",
+        "question": "What is the internal readiness deadline for the EU data residency mandate and which EEA storage zone was selected?",
+        "expected_answer": "June 2026, with Frankfurt selected as the primary EEA storage zone.",
+        "expected_pages": [
+          2
+        ],
+        "expected_status": "sufficient",
+        "result": {
+          "system": "text_rag",
+          "answer": "The internal readiness deadline for the EU data residency mandate is June 2026, and Frankfurt was selected as the primary EEA storage zone.",
+          "evidence_status": "sufficient",
+          "source_pages": [
+            2
+          ],
+          "pages_retrieved": [
+            2,
+            5
+          ],
+          "evidence_quote": "The EU data residency mandate carries an internal readiness deadline of June 2026. Legal and infrastructure teams completed initial architecture reviews in January 2025 and selected Frankfurt as the primary EEA storage zone.",
+          "reason": "",
+          "latency_ms": 2007.54,
+          "input_tokens": 625,
+          "output_tokens": 109,
+          "estimated_cost_usd": 0.00046,
+          "error": null
+        },
+        "score": {
+          "passed": true,
+          "exact_status": true,
+          "evidence_correct": true,
+          "retrieval_recall": 1.0,
+          "hallucinated": false,
+          "is_abstention_case": false
+        }
+      },
+      {
+        "id": "T03",
+        "document": "research_paper.pdf",
+        "category": "text_and_layout",
+        "question": "On which hardware platform were edge measurements executed, and what was the unquantized dense baseline p99 latency at 250 QPS?",
+        "expected_answer": "NVIDIA Jetson Orin Nano (8 GB unified memory); p99 latency was 412 ms.",
+        "expected_pages": [
+          1
+        ],
+        "expected_status": "sufficient",
+        "result": {
+          "system": "text_rag",
+          "answer": "All edge measurements were executed on an NVIDIA Jetson Orin Nano (8 GB unified memory), and the unquantized dense baseline exhibited a p99 latency of 412 ms at 250 queries per second.",
+          "evidence_status": "sufficient",
+          "source_pages": [
+            1
+          ],
+          "pages_retrieved": [
+            1,
+            3,
+            4
+          ],
+          "evidence_quote": "All edge measurements were executed on an NVIDIA Jetson Orin Nano (8 GB unified memory) running FP16 inference kernels. Before optimization, the unquantized dense baseline exhibited a p99 latency of 412 ms at 250 queries per second",
+          "reason": "The text explicitly states the hardware platform and the exact p99 latency at 250 QPS for the unquantized dense baseline.",
+          "latency_ms": 4709.05,
+          "input_tokens": 881,
+          "output_tokens": 175,
+          "estimated_cost_usd": 0.0007018,
+          "error": null
+        },
+        "score": {
+          "passed": true,
+          "exact_status": true,
+          "evidence_correct": true,
+          "retrieval_recall": 1.0,
+          "hallucinated": false,
+          "is_abstention_case": false
+        }
+      }
+    ],
+    "doctrace": [
+      {
+        "id": "T01",
+        "document": "financial_report.pdf",
+        "category": "text_and_layout",
+        "question": "When did the Pune R&D hub open, how many engineers worked there, and what was the cloud contract retention rate?",
+        "expected_answer": "September 2024, 68 engineers, and 94.2% cloud contract retention rate.",
+        "expected_pages": [
+          2
+        ],
+        "expected_status": "sufficient",
+        "result": {
+          "system": "doctrace",
+          "answer": "The Pune R&D hub opened in September 2024 with 68 engineers, and the annual cloud contract retention rate across enterprise clients stood at 94.2%.",
+          "evidence_status": "sufficient",
+          "source_pages": [
+            2
+          ],
+          "pages_retrieved": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "evidence_quote": "In September 2024, Aurelia commissioned its new Pune R&D hub with 68 engineers focused on distributed storage and real-time analytics. Annual cloud contract retention across enterprise clients stood at 94.2%, up 2.1 percentage points year-over-year.",
+          "reason": "The report states that the Pune R&D hub was commissioned in September 2024 with 68 engineers, and the annual cloud contract retention rate stood at 94.2%.",
+          "latency_ms": 3637.54,
+          "input_tokens": 8344,
+          "output_tokens": 281,
+          "estimated_cost_usd": 0.0032057,
+          "error": null
+        },
+        "score": {
+          "passed": true,
+          "exact_status": true,
+          "evidence_correct": true,
+          "retrieval_recall": 1.0,
+          "hallucinated": false,
+          "is_abstention_case": false
+        }
+      },
+      {
+        "id": "T02",
+        "document": "financial_report.pdf",
+        "category": "text_and_layout",
+        "question": "What is the internal readiness deadline for the EU data residency mandate and which EEA storage zone was selected?",
+        "expected_answer": "June 2026, with Frankfurt selected as the primary EEA storage zone.",
+        "expected_pages": [
+          2
+        ],
+        "expected_status": "sufficient",
+        "result": {
+          "system": "doctrace",
+          "answer": "The internal readiness deadline for the EU data residency mandate is June 2026, and Frankfurt was selected as the primary EEA storage zone.",
+          "evidence_status": "sufficient",
+          "source_pages": [
+            2
+          ],
+          "pages_retrieved": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "evidence_quote": "The EU data residency mandate carries an internal readiness deadline of June 2026. Legal and infrastructure teams completed initial architecture reviews in January 2025 and selected Frankfurt as the primary EEA storage zone.",
+          "reason": "The document specifies under Regulatory Compliance that the EU data residency mandate carries an internal readiness deadline of June 2026 and Frankfurt was selected as the primary EEA storage zone.",
+          "latency_ms": 3791.31,
+          "input_tokens": 11940,
+          "output_tokens": 238,
+          "estimated_cost_usd": 0.004177,
+          "error": null
+        },
+        "score": {
+          "passed": true,
+          "exact_status": true,
+          "evidence_correct": true,
+          "retrieval_recall": 1.0,
+          "hallucinated": false,
+          "is_abstention_case": false
+        }
+      },
+      {
+        "id": "T03",
+        "document": "research_paper.pdf",
+        "category": "text_and_layout",
+        "question": "On which hardware platform were edge measurements executed, and what was the unquantized dense baseline p99 latency at 250 QPS?",
+        "expected_answer": "NVIDIA Jetson Orin Nano (8 GB unified memory); p99 latency was 412 ms.",
+        "expected_pages": [
+          1
+        ],
+        "expected_status": "sufficient",
+        "result": {
+          "system": "doctrace",
+          "answer": "Edge measurements were executed on an NVIDIA Jetson Orin Nano (8 GB unified memory). The unquantized dense baseline exhibited a p99 latency of 412 ms at 250 queries per second.",
+          "evidence_status": "sufficient",
+          "source_pages": [
+            1
+          ],
+          "pages_retrieved": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "evidence_quote": "All edge measurements were executed on an NVIDIA Jetson Orin Nano (8 GB unified memory) running FP16 inference kernels. Before optimization, the unquantized dense baseline exhibited a p99 latency of 412 ms at 250 queries per second, failing real-time operator guidelines.",
+          "reason": "The hardware platform and unquantized dense baseline p99 latency at 250 QPS are explicitly stated in Section 2 on page 1.",
+          "latency_ms": 7568.6,
+          "input_tokens": 10428,
+          "output_tokens": 350,
+          "estimated_cost_usd": 0.0040034,
+          "error": null
+        },
+        "score": {
+          "passed": true,
+          "exact_status": true,
+          "evidence_correct": true,
+          "retrieval_recall": 1.0,
+          "hallucinated": false,
+          "is_abstention_case": false
+        }
+      }
+    ]
+  }
+}

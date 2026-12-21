@@ -1,0 +1,252 @@
+[
+  {
+    "id": "T01",
+    "document": "financial_report.pdf",
+    "category": "text_and_layout",
+    "question": "When did the Pune R&D hub open, how many engineers worked there, and what was the cloud contract retention rate?",
+    "expected_answer": "September 2024, 68 engineers, and 94.2% cloud contract retention rate.",
+    "must_contain_all": ["September 2024", "68", "94.2%"],
+    "expected_pages": [2],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T02",
+    "document": "financial_report.pdf",
+    "category": "text_and_layout",
+    "question": "What is the internal readiness deadline for the EU data residency mandate and which EEA storage zone was selected?",
+    "expected_answer": "June 2026, with Frankfurt selected as the primary EEA storage zone.",
+    "must_contain_all": ["June 2026", "Frankfurt"],
+    "expected_pages": [2],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T03",
+    "document": "research_paper.pdf",
+    "category": "text_and_layout",
+    "question": "On which hardware platform were edge measurements executed, and what was the unquantized dense baseline p99 latency at 250 QPS?",
+    "expected_answer": "NVIDIA Jetson Orin Nano (8 GB unified memory); p99 latency was 412 ms.",
+    "must_contain_all": ["Jetson Orin Nano", "412"],
+    "expected_pages": [1],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T04",
+    "document": "scanned_memo.pdf",
+    "category": "text_and_layout",
+    "question": "In the scanned internal audit memo, which sensor unit must be replaced, who was the lead reviewer, and what is the remediation deadline?",
+    "expected_answer": "Sensor Unit S-409, lead reviewer Priya Nair, deadline 31 March 2025.",
+    "must_contain_all": ["S-409", "Priya Nair", "31 March 2025"],
+    "expected_pages": [1],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T05",
+    "document": "financial_report.pdf",
+    "category": "tables_and_merged_headers",
+    "question": "According to Table 1, what were the International units and International revenue in Q3?",
+    "expected_answer": "150 units and INR 30.0 lakhs.",
+    "must_contain_all": ["150", "30"],
+    "expected_pages": [3],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T06",
+    "document": "financial_report.pdf",
+    "category": "tables_and_merged_headers",
+    "question": "According to Table 1, what were Domestic revenue in Q4 and full-year Domestic total revenue?",
+    "expected_answer": "INR 51.5 lakhs in Q4 and INR 176.2 lakhs for the full year.",
+    "must_contain_all": ["51.5", "176.2"],
+    "expected_pages": [3],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T07",
+    "document": "research_paper.pdf",
+    "category": "tables_and_merged_headers",
+    "question": "In Table 1, what is SpecEdge's MRR@10 on MS-MARCO and its latency on SciFact?",
+    "expected_answer": "MRR@10 of 0.389 on MS-MARCO and 15.2 ms latency on SciFact.",
+    "must_contain_all": ["0.389", "15.2"],
+    "expected_pages": [3],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T08",
+    "document": "scanned_memo.pdf",
+    "category": "tables_and_merged_headers",
+    "question": "Which vendor in the scanned Q4 audit table scored below 80 and what is its status?",
+    "expected_answer": "FrostLine Freight scored 74 with status Remediation Required.",
+    "must_contain_all": ["FrostLine", "74", "Remediation"],
+    "expected_pages": [2],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T09",
+    "document": "financial_report.pdf",
+    "category": "charts_and_graphs",
+    "question": "From Figure 1 (MRR bar chart), what were the Q4 MRR values for Platform Core and Analytics Add-on?",
+    "expected_answer": "Platform Core: 42 INR lakhs; Analytics Add-on: 29 INR lakhs.",
+    "must_contain_all": ["42", "29"],
+    "expected_pages": [6],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T10",
+    "document": "financial_report.pdf",
+    "category": "charts_and_graphs",
+    "question": "From Figure 2 (operating margin line chart), in which quarters did the actual operating margin exceed the 18.0% target?",
+    "expected_answer": "Q3 (19.1%) and Q4 (22.4%).",
+    "must_contain_all": ["Q3", "Q4"],
+    "expected_pages": [6],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T11",
+    "document": "scanned_memo.pdf",
+    "category": "charts_and_graphs",
+    "question": "According to the monthly incident trend bar chart in the scanned memo, which month had the highest number of cold-chain incidents and how many occurred?",
+    "expected_answer": "November (Nov) with 8 incidents.",
+    "must_contain_all": ["Nov", "8"],
+    "expected_pages": [3],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T12",
+    "document": "heldout_manual.pdf",
+    "category": "charts_and_graphs",
+    "question": "According to Figure 2 (derating curve) in the H-400 manual, what is the continuous output power percentage and kW rating at 55 C?",
+    "expected_answer": "80% (32 kW).",
+    "must_contain_all": ["80%", "32"],
+    "expected_pages": [5],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T13",
+    "document": "research_paper.pdf",
+    "category": "images_and_diagrams",
+    "question": "In the SpecEdge architecture diagram (Figure 1), which two parallel indices sit between the Hybrid Router and the RRF Fusion Gate, and where does the Cache Miss Retry arrow point?",
+    "expected_answer": "Quantized ANN Index and Inverted BM25 Index; the Cache Miss Retry arrow loops back from RRF Fusion Gate to Hybrid Router (max 1).",
+    "must_contain_all": ["ANN", "BM25", "Hybrid Router"],
+    "expected_pages": [2],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T14",
+    "document": "research_paper.pdf",
+    "category": "images_and_diagrams",
+    "question": "Based on Figure 2 (p95 latency vs throughput), approximately which model violates the 25 ms SLA target across most QPS levels while SpecEdge remains below 25 ms up to 400 QPS?",
+    "expected_answer": "Dense MiniLM violates the 25 ms SLA target (exceeding 25 ms above 100 QPS and reaching 120 ms at 400 QPS).",
+    "must_contain_all": ["Dense MiniLM"],
+    "expected_pages": [4],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T15",
+    "document": "heldout_manual.pdf",
+    "category": "images_and_diagrams",
+    "question": "In the H-400 power conversion block diagram (Figure 1), which component directly controls both the MPPT Boost Stage and the IGBT Inverter Bridge via PWM signals, and what voltage is the DC-Link Bus?",
+    "expected_answer": "DSP Controller sends PWM-A and PWM-B signals; DC-Link Bus is 750 V.",
+    "must_contain_all": ["DSP", "750"],
+    "expected_pages": [3],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T16",
+    "document": "financial_report.pdf",
+    "category": "numerical_reasoning",
+    "question": "What was the percentage change in Total Revenue from Q3 to Q4 according to Table 1?",
+    "expected_answer": "18.67% increase (from 75.0 to 89.0 INR lakhs).",
+    "must_contain_any": ["18.67%", "18.67"],
+    "expected_pages": [3],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T17",
+    "document": "financial_report.pdf",
+    "category": "numerical_reasoning",
+    "question": "What was the percentage growth in International revenue from Q1 to Q4 according to Table 1?",
+    "expected_answer": "78.57% increase (from 21.0 to 37.5 INR lakhs).",
+    "must_contain_any": ["78.57%", "78.57"],
+    "expected_pages": [3],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T18",
+    "document": "research_paper.pdf",
+    "category": "numerical_reasoning",
+    "question": "By what absolute amount and percentage did SpecEdge improve SciFact NDCG@10 over the BM25 Baseline in Table 1?",
+    "expected_answer": "0.083 higher (12.48% relative increase from 0.665 to 0.748).",
+    "must_contain_any": ["12.48%", "0.083"],
+    "expected_pages": [3],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T19",
+    "document": "financial_report.pdf",
+    "category": "cross_page_reasoning",
+    "question": "Combining both parts of Table 2 (Pages 4 and 5), what is the total consolidated Operating Expense (Total OpEx) across all six regions?",
+    "expected_answer": "237.0 INR lakhs (47.5 + 64.5 + 26.5 + 55.0 + 23.0 + 20.5).",
+    "must_contain_any": ["237", "237.0"],
+    "expected_pages": [4, 5],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T20",
+    "document": "financial_report.pdf",
+    "category": "cross_page_reasoning",
+    "question": "Using Table 2 across Pages 4 and 5, which region has the highest Total OpEx and which has the lowest, and what is the difference between them?",
+    "expected_answer": "Highest: West (64.5 INR lakhs); Lowest: APAC-Remote (20.5 INR lakhs); difference: 44.0 INR lakhs.",
+    "must_contain_all": ["West", "APAC-Remote", "44"],
+    "expected_pages": [4, 5],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T21",
+    "document": "heldout_manual.pdf",
+    "category": "cross_page_reasoning",
+    "question": "Across the full Preventive Maintenance Checklist (Table 1 spanning Pages 4 and 5), list all tasks that have an Annual interval.",
+    "expected_answer": "Firmware Hash Verification, DC Surge Arrester Inspection, and Insulation Resistance Test.",
+    "must_contain_all": ["Firmware Hash", "DC Surge Arrester", "Insulation Resistance"],
+    "expected_pages": [4, 5],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T22",
+    "document": "heldout_manual.pdf",
+    "category": "cross_page_reasoning",
+    "question": "If the H-400 inverter triggers Fault E207 and a technician plans to inspect the DC Surge Arrester and open the service cover, what safety limits from Pages 1 and 2 apply?",
+    "expected_answer": "Maximum DC input is 1,100 V DC; wait at least 10 minutes after DC disconnect so capacitors drop below 50 V; perform lock-out/tag-out isolation for E207 (< 100 kOhm).",
+    "must_contain_all": ["10 minutes", "lock-out"],
+    "expected_pages": [1, 2],
+    "expected_status": "sufficient"
+  },
+  {
+    "id": "T23",
+    "document": "financial_report.pdf",
+    "category": "unanswerable_or_ambiguous",
+    "question": "What was Aurelia Systems Ltd.'s exact dividend payout per share declared for FY2024-25?",
+    "expected_answer": "Insufficient evidence — the report states dividend policy remained unchanged but does not specify a dividend per share amount.",
+    "must_contain_all": [],
+    "expected_pages": [],
+    "expected_status": "insufficient"
+  },
+  {
+    "id": "T24",
+    "document": "research_paper.pdf",
+    "category": "unanswerable_or_ambiguous",
+    "question": "How much total USD cloud compute budget was spent training the SpecEdge reranker?",
+    "expected_answer": "Insufficient evidence — the paper does not mention training compute budget or USD expenditure.",
+    "must_contain_all": [],
+    "expected_pages": [],
+    "expected_status": "insufficient"
+  },
+  {
+    "id": "T25",
+    "document": "heldout_manual.pdf",
+    "category": "unanswerable_or_ambiguous",
+    "question": "What is the value for the limit?",
+    "expected_answer": "Ambiguous — multiple limits appear in the manual (e.g., max DC input voltage, ambient temperature, grid frequency, insulation resistance, acoustic noise).",
+    "must_contain_all": [],
+    "expected_pages": [],
+    "expected_status": "ambiguous"
+  }
+]

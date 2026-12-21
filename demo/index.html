@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocTrace — Evidence-First Document Intelligence</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-alt: #182235;
+      --border: #25324a;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 12px var(--accent);
+    }
+    .brand h1 { font-size: 16px; margin: 0; font-weight: 600; letter-spacing: 0.2px; }
+    .brand span { font-size: 12px; color: var(--muted); }
+    .health-bar { display: flex; gap: 10px; align-items: center; font-size: 12px; }
+    .chip {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--panel-alt); color: var(--muted);
+    }
+    .chip.ok { border-color: rgba(34,197,94,.4); color: #86efac; }
+    .chip.warn { border-color: rgba(245,158,11,.45); color: #fcd34d; }
+    .chip.err { border-color: rgba(239,68,68,.45); color: #fca5a5; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(380px, 1.08fr) minmax(380px, 0.92fr);
+      gap: 16px;
+      padding: 16px 22px;
+      flex: 1;
+      min-height: 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    select, input[type="text"], textarea, button {
+      font: inherit;
+      color: var(--text);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+    }
+    select, input[type="text"] { padding: 8px 10px; font-size: 13px; }
+    select { flex: 1; min-width: 180px; }
+    button {
+      padding: 8px 14px; font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: 0.15s ease;
+    }
+    button.primary {
+      background: var(--accent); color: #042f2e; border-color: var(--accent); font-weight: 600;
+    }
+    button.primary:hover { filter: brightness(1.08); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .upload-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 12px; border-radius: 8px; font-size: 13px; cursor: pointer;
+      border: 1px dashed var(--accent); background: var(--accent-soft); color: #5eead4;
+    }
+    .doc-meta {
+      display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--muted);
+    }
+    .viewer-shell {
+      position: relative;
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 12px;
+      min-height: 460px;
+      max-height: calc(100vh - 230px);
+    }
+    .page-stage { position: relative; display: inline-block; max-width: 100%; }
+    .page-stage img {
+      display: block; max-width: 100%; height: auto; border-radius: 4px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+    }
+    .bbox-box {
+      position: absolute;
+      border: 2px solid var(--accent);
+      background: rgba(20, 184, 166, 0.18);
+      border-radius: 3px;
+      pointer-events: none;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.45);
+    }
+    .bbox-box.active {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.24);
+    }
+    .bbox-tag {
+      position: absolute; top: -18px; left: 0;
+      background: var(--accent); color: #042f2e; font-size: 10px; font-weight: 700;
+      padding: 1px 5px; border-radius: 3px; white-space: nowrap;
+    }
+    .bbox-box.active .bbox-tag { background: #f59e0b; color: #1c1917; }
+    .page-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; color: var(--muted);
+    }
+    .page-nav .btns { display: flex; gap: 6px; align-items: center; }
+    textarea {
+      width: 100%; min-height: 78px; padding: 10px 12px; font-size: 14px; resize: vertical;
+    }
+    .toggles { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+    .toggles label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+    .answer-box {
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: auto;
+    }
+    .answer-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .answer-text { font-size: 15px; line-height: 1.5; margin: 0; }
+    .reason-text { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.45; }
+    .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .calc-box {
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      background: rgba(20, 184, 166, 0.08);
+      border-radius: 8px; padding: 10px 12px; font-size: 13px;
+    }
+    .calc-box code { color: #5eead4; font-family: ui-monospace, SFMono-Regular, monospace; }
+    .ev-list { display: flex; flex-direction: column; gap: 8px; }
+    .ev-item {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 8px; padding: 9px 11px; cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .ev-item:hover, .ev-item.active { border-color: var(--accent); background: rgba(20,184,166,0.08); }
+    .ev-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; gap: 8px; }
+    .ev-id { font-family: ui-monospace, monospace; color: #5eead4; }
+    .ev-quote { font-size: 12.5px; color: var(--text); opacity: 0.92; line-height: 1.4; }
+    .checks-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .telemetry {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px; font-size: 12px;
+      border-top: 1px solid var(--border); padding-top: 10px;
+    }
+    .tel-item strong { display: block; color: var(--text); font-size: 13px; }
+    .tel-item span { color: var(--muted); }
+    .empty { color: var(--muted); font-size: 13px; text-align: center; padding: 36px 16px; }
+    .error-banner {
+      border: 1px solid rgba(239,68,68,.5);
+      background: rgba(239,68,68,.12);
+      color: #fecaca;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .footer-note { font-size: 11px; color: var(--muted); text-align: right; padding: 0 22px 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <h1>DocTrace</h1>
+        <span>Evidence-First Multimodal Document Intelligence</span>
+      </div>
+    </div>
+    <div class="health-bar" id="healthBar">
+      <span class="chip">Checking status…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: Source Document & Evidence Highlighter -->
+    <section class="card">
+      <div class="toolbar">
+        <label class="upload-label">
+          + Upload PDF
+          <input id="fileInput" type="file" accept="application/pdf" hidden />
+        </label>
+        <select id="docSelect"><option value="">No documents uploaded</option></select>
+        <button id="deleteBtn" title="Delete selected document" disabled>Delete</button>
+      </div>
+      <div id="docMeta" class="doc-meta"></div>
+
+      <div class="viewer-shell" id="viewerShell">
+        <div class="empty" id="viewerEmpty">Upload a PDF or select an ingested document to inspect rendered pages and highlighted evidence regions.</div>
+        <div class="page-stage" id="pageStage" hidden>
+          <img id="pageImg" alt="Rendered PDF page" />
+          <div id="bboxLayer"></div>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <div class="btns">
+          <button id="prevPage" disabled>← Prev</button>
+          <button id="nextPage" disabled>Next →</button>
+        </div>
+        <span id="pageIndicator">Page — / —</span>
+      </div>
+    </section>
+
+    <!-- Right: Question, Grounded Answer, Calculator Trace, Verification -->
+    <section class="card">
+      <div class="section-label">Ask a question</div>
+      <textarea id="questionInput" placeholder="e.g. Which quarter recorded the highest revenue, and what was the percentage change from Q3 to Q4?"></textarea>
+      <div class="toolbar" style="justify-content: space-between;">
+        <div class="toggles">
+          <label><input type="checkbox" id="optVisual" checked /> Visual reasoning</label>
+          <label><input type="checkbox" id="optCalc" checked /> Calculator</label>
+          <label><input type="checkbox" id="optVal" checked /> Validator</label>
+        </div>
+        <button id="askBtn" class="primary" disabled>Ask DocTrace</button>
+      </div>
+
+      <div id="errorBox" class="error-banner" hidden></div>
+
+      <div id="answerContainer" class="answer-box" hidden>
+        <div class="answer-head" id="answerBadges"></div>
+        <p class="answer-text" id="answerText"></p>
+        <p class="reason-text" id="reasonText" hidden></p>
+
+        <div id="calcSection" class="calc-box" hidden>
+          <div class="section-label" style="margin-bottom:4px;">Deterministic Calculation (Python Decimal)</div>
+          <div id="calcContent"></div>
+        </div>
+
+        <div>
+          <div class="section-label" style="margin-bottom:6px;">Supporting Evidence (click to jump &amp; highlight)</div>
+          <div class="ev-list" id="evList"></div>
+        </div>
+
+        <div id="valSection" hidden>
+          <div class="section-label" style="margin-bottom:6px;">Verification Checks</div>
+          <div class="checks-grid" id="checksGrid"></div>
+        </div>
+
+        <div class="telemetry" id="telemetryGrid"></div>
+      </div>
+
+      <div id="rightEmpty" class="empty">
+        Answers include source page numbers, verified quotes or visual regions, optional Python Decimal math traces, verification status, and approximate token cost.
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-note">
+    <a href="/docs" style="color:#5eead4; text-decoration:none;">Swagger OpenAPI (/docs)</a> ·
+    Cost figures are approximate estimates based on configured token pricing.
+  </div>
+
+  <script>
+    const state = {
+      docs: [],
+      docId: null,
+      docDetail: null,
+      page: 1,
+      evidence: [],
+      activeEvidenceId: null,
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    async function loadHealth() {
+      try {
+        const res = await fetch('/health');
+        const h = await res.json();
+        const bar = el('healthBar');
+        bar.innerHTML = '';
+        const addChip = (text, cls) => {
+          const s = document.createElement('span');
+          s.className = 'chip ' + cls;
+          s.textContent = text;
+          bar.appendChild(s);
+        };
+        addChip(h.gemini_configured ? `Gemini: ${h.gemini_model}` : 'Gemini: key missing', h.gemini_configured ? 'ok' : 'warn');
+        addChip(h.tesseract_available ? 'OCR: Tesseract' : 'OCR: Fallback/Image', h.tesseract_available ? 'ok' : 'warn');
+        addChip(h.db_ok ? 'SQLite: OK' : 'SQLite: Error', h.db_ok ? 'ok' : 'err');
+      } catch {
+        el('healthBar').innerHTML = '<span class="chip err">API unreachable</span>';
+      }
+    }
+
+    function showError(msg) {
+      const box = el('errorBox');
+      box.textContent = msg;
+      box.hidden = false;
+    }
+    function clearError() {
+      el('errorBox').hidden = true;
+    }
+
+    async function loadDocuments(selectId = null) {
+      const res = await fetch('/api/v1/documents');
+      state.docs = await res.json();
+      const sel = el('docSelect');
+      sel.innerHTML = '';
+      if (!state.docs.length) {
+        sel.innerHTML = '<option value="">No documents uploaded</option>';
+        state.docId = null;
+        state.docDetail = null;
+        renderViewer();
+        return;
+      }
+      for (const d of state.docs) {
+        const opt = document.createElement('option');
+        opt.value = d.document_id;
+        opt.textContent = `${d.filename} (${d.page_count}p · ${d.status})`;
+        sel.appendChild(opt);
+      }
+      const target = selectId && state.docs.some(d => d.document_id === selectId) ? selectId : state.docs[0].document_id;
+      sel.value = target;
+      await selectDocument(target);
+    }
+
+    async function selectDocument(docId) {
+      clearError();
+      state.docId = docId;
+      state.page = 1;
+      state.evidence = [];
+      state.activeEvidenceId = null;
+      if (!docId) { renderViewer(); return; }
+      const res = await fetch(`/api/v1/documents/${encodeURIComponent(docId)}`);
+      if (!res.ok) { showError('Could not load document metadata.'); return; }
+      state.docDetail = await res.json();
+      el('askBtn').disabled = !['READY', 'PARTIAL'].includes(state.docDetail.status);
+      el('deleteBtn').disabled = false;
+      renderMeta();
+      renderViewer();
+    }
+
+    function renderMeta() {
+      const d = state.docDetail;
+      const box = el('docMeta');
+      if (!d) { box.innerHTML = ''; return; }
+      const m = d.ingestion_metrics || {};
+      const items = [
+        `Status: ${d.status}`,
+        `${d.page_count} pages`,
+        `${m.tables_detected || 0} tables (${m.merged_cross_page_tables || 0} merged)`,
+        `${m.ocr_pages || 0} OCR pages`,
+        `${m.visual_regions_detected || 0} visual regions`,
+        `${m.evidence_count || 0} evidence items`,
+        `${Math.round(m.ingestion_time_ms || 0)} ms ingest`,
+      ];
+      box.innerHTML = items.map(t => `<span class="chip">${t}</span>`).join('');
+    }
+
+    function renderViewer() {
+      const d = state.docDetail;
+      if (!d || d.page_count < 1) {
+        el('viewerEmpty').hidden = false;
+        el('pageStage').hidden = true;
+        el('prevPage').disabled = true;
+        el('nextPage').disabled = true;
+        el('pageIndicator').textContent = 'Page — / —';
+        el('askBtn').disabled = true;
+        el('deleteBtn').disabled = true;
+        return;
+      }
+      el('viewerEmpty').hidden = true;
+      el('pageStage').hidden = false;
+      el('pageImg').src = `/api/v1/documents/${encodeURIComponent(d.document_id)}/pages/${state.page}`;
+      el('pageIndicator').textContent = `Page ${state.page} / ${d.page_count}`;
+      el('prevPage').disabled = state.page <= 1;
+      el('nextPage').disabled = state.page >= d.page_count;
+      renderBboxes();
+    }
+
+    function renderBboxes() {
+      const layer = el('bboxLayer');
+      layer.innerHTML = '';
+      for (const ev of state.evidence) {
+        if (ev.page !== state.page || !ev.bbox || ev.bbox.length !== 4) continue;
+        const [x0, y0, x1, y1] = ev.bbox;
+        const div = document.createElement('div');
+        div.className = 'bbox-box' + (ev.evidence_id === state.activeEvidenceId ? ' active' : '');
+        div.style.left = `${x0 * 100}%`;
+        div.style.top = `${y0 * 100}%`;
+        div.style.width = `${Math.max(1.5, (x1 - x0) * 100)}%`;
+        div.style.height = `${Math.max(1.5, (y1 - y0) * 100)}%`;
+        const tag = document.createElement('div');
+        tag.className = 'bbox-tag';
+        tag.textContent = ev.evidence_id;
+        div.appendChild(tag);
+        layer.appendChild(div);
+      }
+    }
+
+    el('fileInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      clearError();
+      const fd = new FormData();
+      fd.append('file', file);
+      const label = e.target.parentElement;
+      label.style.opacity = '0.6';
+      try {
+        const res = await fetch('/api/v1/documents', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) {
+          showError(`${data.error_code || 'UPLOAD_ERROR'}: ${data.message || 'Upload failed'}`);
+          return;
+        }
+        await loadDocuments(data.document_id);
+      } catch (err) {
+        showError(`Upload failed: ${err.message}`);
+      } finally {
+        label.style.opacity = '1';
+        e.target.value = '';
+      }
+    });
+
+    el('docSelect').addEventListener('change', (e) => selectDocument(e.target.value));
+    el('prevPage').addEventListener('click', () => { if (state.page > 1) { state.page--; renderViewer(); } });
+    el('nextPage').addEventListener('click', () => { if (state.docDetail && state.page < state.docDetail.page_count) { state.page++; renderViewer(); } });
+
+    el('deleteBtn').addEventListener('click', async () => {
+      if (!state.docId) return;
+      const res = await fetch(`/api/v1/documents/${encodeURIComponent(state.docId)}`, { method: 'DELETE' });
+      if (res.ok) {
+        el('answerContainer').hidden = true;
+        el('rightEmpty').hidden = false;
+        await loadDocuments();
+      }
+    });
+
+    el('askBtn').addEventListener('click', async () => {
+      const q = el('questionInput').value.trim();
+      if (!state.docId || !q) return;
+      clearError();
+      el('askBtn').disabled = true;
+      el('askBtn').textContent = 'Reasoning…';
+      try {
+        const res = await fetch(`/api/v1/documents/${encodeURIComponent(state.docId)}/ask`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            question: q,
+            enable_visual: el('optVisual').checked,
+            enable_calculator: el('optCalc').checked,
+            enable_validator: el('optVal').checked,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showError(`${data.error_code || 'API_ERROR'}: ${data.message || 'Question failed.'}`);
+          return;
+        }
+        renderAnswer(data);
+      } catch (err) {
+        showError(`Request failed: ${err.message}`);
+      } finally {
+        el('askBtn').disabled = false;
+        el('askBtn').textContent = 'Ask DocTrace';
+      }
+    });
+
+    function renderAnswer(data) {
+      el('rightEmpty').hidden = true;
+      el('answerContainer').hidden = false;
+
+      const badges = el('answerBadges');
+      const statusCls = data.evidence_status === 'sufficient' ? 'ok' : (data.evidence_status === 'ambiguous' ? 'warn' : 'err');
+      badges.innerHTML =
+        `<span class="chip ${statusCls}">Evidence: ${data.evidence_status}</span>` +
+        `<span class="chip">${data.reasoning_type}</span>` +
+        (data.source_pages.length ? `<span class="chip">Pages: ${data.source_pages.join(', ')}</span>` : '');
+
+      el('answerText').textContent = data.answer ?? 'Insufficient reliable evidence to answer this question.';
+      const rEl = el('reasonText');
+      if (data.reason) { rEl.textContent = data.reason; rEl.hidden = false; } else { rEl.hidden = true; }
+
+      const calcSec = el('calcSection');
+      if (data.calculation) {
+        calcSec.hidden = false;
+        el('calcContent').innerHTML =
+          `<div><strong>${data.calculation.operation}</strong>: <code>${data.calculation.formula}</code></div>` +
+          `<div style="margin-top:4px;">Result: <strong>${data.calculation.formatted_result}</strong></div>`;
+      } else {
+        calcSec.hidden = true;
+      }
+
+      state.evidence = data.evidence || [];
+      state.activeEvidenceId = state.evidence.length ? state.evidence[0].evidence_id : null;
+      const evList = el('evList');
+      evList.innerHTML = '';
+      if (!state.evidence.length) {
+        evList.innerHTML = '<div style="font-size:12px;color:#94a3b8;">No supporting citations returned.</div>';
+      } else {
+        for (const ev of state.evidence) {
+          const item = document.createElement('div');
+          item.className = 'ev-item' + (ev.evidence_id === state.activeEvidenceId ? ' active' : '');
+          const verTag = ev.verified ? '<span style="color:#86efac;">verified</span>' : '<span style="color:#fca5a5;">unverified</span>';
+          item.innerHTML =
+            `<div class="ev-top"><span class="ev-id">${ev.evidence_id} · p${ev.page} (${ev.type})</span>${verTag}</div>` +
+            `<div class="ev-quote">${(ev.quote || ev.description || '').replace(/</g, '&lt;')}</div>`;
+          item.addEventListener('click', () => {
+            state.activeEvidenceId = ev.evidence_id;
+            state.page = ev.page;
+            renderViewer();
+            document.querySelectorAll('.ev-item').forEach(x => x.classList.remove('active'));
+            item.classList.add('active');
+          });
+          evList.appendChild(item);
+        }
+        if (state.evidence[0].page) {
+          state.page = state.evidence[0].page;
+          renderViewer();
+        }
+      }
+
+      const valSec = el('valSection');
+      if (data.validation && data.validation.checks && data.validation.checks.length) {
+        valSec.hidden = false;
+        el('checksGrid').innerHTML = data.validation.checks
+          .map(c => `<span class="chip ${c.passed ? 'ok' : 'err'}" title="${(c.detail || '').replace(/"/g, '&quot;')}">${c.passed ? '✓' : '✗'} ${c.name}</span>`)
+          .join('');
+      } else {
+        valSec.hidden = true;
+      }
+
+      const t = data.telemetry || {};
+      el('telemetryGrid').innerHTML = [
+        ['Latency', `${Math.round(t.latency_ms || 0)} ms`],
+        ['Mode', t.reasoning_mode || '—'],
+        ['Pages Sent', (t.pages_retrieved || []).join(', ') || '—'],
+        ['Images', (t.images_attached || []).join(', ') || 'none'],
+        ['Tokens', `${t.input_tokens || 0} / ${t.output_tokens || 0}`],
+        ['Est. Cost', `$${Number(t.estimated_cost_usd || 0).toFixed(5)}`],
+        ['Recovery', t.recovery_attempted ? 'yes' : 'no'],
+      ].map(([k, v]) => `<div class="tel-item"><span>${k}</span><strong>${v}</strong></div>`).join('');
+    }
+
+    loadHealth();
+    loadDocuments();
+  </script>
+</body>
+</html>

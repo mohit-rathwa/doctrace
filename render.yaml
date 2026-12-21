@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: doctrace
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: ENABLE_VISUAL_DESCRIPTIONS
+        value: "true"
+      - key: ENABLE_GEMINI_OCR_FALLBACK
+        value: "true"
+      - key: ENABLE_CLAIM_VERIFICATION
+        value: "true"
+      - key: DATA_DIR
+        value: /app/data
+      - key: LOG_LEVEL
+        value: INFO
